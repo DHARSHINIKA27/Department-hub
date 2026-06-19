@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty & Location Tracker - CTUG Department Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+{ margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: white; color: #333; overflow-x: hidden; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: rgba(0,0,0,0.7); color: white; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.logo { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+nav { display: flex; gap: 20px; align-items: center; }
+nav a { color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 5px; transition: 0.3s; }
+nav a:hover, nav a.active { color: #00e0ff; font-weight: 600; transform: scale(1.1); }
+.hero-banner { position: relative; overflow: hidden; height: 300px; margin-bottom: 40px; border-radius: 15px; }
+.hero-banner img { width: 100%; height: 300px; object-fit: cover; }
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; background: rgba(0,0,0,0.3); text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+.overlay h1 { font-size: 2.5em; font-weight: 700; }
+.overlay p { font-size: 1.2em; }
+.faculty-section { max-width: 1100px; margin: 0 auto 50px auto; padding: 20px; display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+.faculty-card { background: white; border-radius: 15px; width: 260px; padding: 20px; text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,0.2); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.faculty-card:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 12px 25px rgba(0,128,255,0.5), 0 0 15px rgba(0,224,255,0.3); }
+.faculty-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; }
+.faculty-card h3 { color: #007bff; margin-bottom: 5px; }
+.faculty-card p { font-size: 0.9em; color: #555; margin-bottom: 10px; }
+.faculty-card a { text-decoration: none; color: #00e0ff; font-weight: 500; transition: 0.3s; }
+.faculty-card a:hover { color: #007bff; text-decoration: underline; }
+.tracker-container { max-width: 1100px; margin: 0 auto 50px auto; padding: 20px; }
+.tracker-card { background: #f0f4f8; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+.tracker-card label { display: block; margin-bottom: 5px; font-weight: 500; color: #333; }
+.tracker-card select, .tracker-card input, .tracker-card button { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; }
+.tracker-card button { cursor: pointer; background: #007bff; color: white; font-weight: 500; border: none; transition: 0.3s; }
+.tracker-card button.secondary { background: transparent; border: 1px solid #ccc; color: #333; }
+.tracker-card button:hover { opacity: 0.9; }
+.tracker-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.tracker-stats .stat { background: rgba(0,0,0,0.05); padding: 10px; border-radius: 10px; flex: 1; text-align: center; min-width: 100px; }
+.tracker-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.tracker-table th, .tracker-table td { padding: 10px; border-bottom: 1px solid #ccc; font-size: 0.9em; }
+.tracker-table th { color: #555; }
+footer { text-align: center; padding: 20px; background: rgba(0,0,0,0.7); color: white; font-size: 0.9em; letter-spacing: 0.5px; }
+@media (max-width: 768px) {
+  .faculty-section { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span class="material-icons">computer</span>
+    CTUG DEPARTMENT HUB
+  </div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="faculty.html" class="active">Faculty</a>
+    <a href="alumini.html">Alumni</a>
+    <a href="portfolio.html">Portfolio</a>
+<a href="event.html">Event</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<section class="hero-banner">
+  <img src="campus.jpg" alt="Faculty Banner">
+  <div class="overlay">
+    <h1>Our Faculty</h1>
+    <p>Meet the B.Sc. Computer Systems & Design Teaching Staff</p>
+  </div>
+</section>
+<div class="faculty-section">
+  <div class="faculty-card">
+    <img src="Screenshot 2025-10-21 195443.png" alt="Faculty 1">
+    <h3>Dr.S.Kalaiselvi</h3>
+    <p>Head of Department</p>
+    <p>Specialization: Computer Networks, Cloud Computing</p>
+    <a href="mailto:kalaiselvi@kongu.ac.in">Email</a>
+  </div>
+  <div class="faculty-card">
+    <img src="Screenshot 2025-10-21 212427.png" alt="Faculty 2">
+    <h3>Sindhuja.S</h3>
+    <p>Assistant Professor</p>
+    <p>Specialization: Programming</p>
+    <a href="mailto:sindhuja@kongu.ac.in">Email</a>
+  </div>
+  <div class="faculty-card">
+    <img src="Screenshot 2025-10-21 201007.png" alt="Faculty 3">
+    <h3>Dr.N.T.Renukadevi</h3>
+    <p>Associate Professor</p>
+    <p>Specialization: Data Mining, Image Classification, Machine Learning</p>
+    <a href="mailto:renuka@kongu.ac.in">Email</a>
+  </div>
+  <div class="faculty-card">
+    <img src="Screenshot 2025-10-21 201458.png" alt="Faculty 4">
+    <h3>D.Nathiya</h3>
+    <p>Assistant Professor</p>
+    <p>Specialization: AI & Machine Learning, Computer Networks, Computer Organization</p>
+    <a href="mailto:nathiya@kongu.ac.in">Email</a>
+  </div>
+</div>
+<div class="tracker-container">
+  <div class="tracker-card">
+    <label for="tracker-department">Department</label>
+    <select id="tracker-department">
+      <option value="CT UG">CT (UG)</option>
+      <option value="S&H">S&H</option>
+    </select>
+    <label for="tracker-staff">Staff Member</label>
+    <select id="tracker-staff"></select>
+    <label for="tracker-location">Location / Status</label>
+    <select id="tracker-location">
+      <option>In Office</option>
+      <option>In Class</option>
+      <option>In Lab</option>
+      <option>In Meeting</option>
+      <option>On Leave</option>
+      <option>Unavailable</option>
+    </select>
+    <label for="tracker-notes">Notes (optional)</label>
+    <input id="tracker-notes" placeholder="e.g., Doing consultation, will return at 3:30 PM" />
+    <div style="display:flex;gap:10px;margin-top:12px;">
+      <button class="btn" id="tracker-checkinBtn">Check In / Update Status</button>
+      <button class="btn secondary" id="tracker-clearBtn">Clear All</button>
+    </div>
+    <div class="tracker-stats" id="tracker-miniStats"></div>
+  </div>
+
+  <div class="tracker-card">
+    <input id="tracker-search" placeholder="Search staff name or location..." />
+    <button class="btn secondary" id="tracker-exportBtn">Export CSV</button>
+
+    <table class="tracker-table" id="tracker-dashboardTable">
+      <thead>
+        <tr><th>Name</th><th>Department</th><th>Location</th><th>Notes</th><th>Last Updated</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="small" style="margin-top:8px;" id="tracker-lastUpdated">Last saved: —</div>
+  </div>
+</div>
+<footer>
+  © 2025 CTUG Department Hub 
+</footer>
+<script>
+const STAFF = [
+  {id: 'ct1', name: 'Dr.Kalaiselvi', dept: 'CT UG'},
+  {id: 'ct2', name: 'Dr.N.T.Renukadevi', dept: 'CT UG'},
+  {id: 'ct3', name: 'Mrs.R.Kalpana', dept: 'CT UG'},
+  {id: 'ct4', name: 'Mrs.S.Sindhuja', dept: 'CT UG'},
+  {id: 'ct5', name: 'Dr.M.Sakthiradha', dept: 'CT UG'},
+  {id: 'ct6', name: 'Mrs.S.Keerthana', dept: 'CT UG'},
+  {id: 'sh1', name: 'Dr.S.Yamunadevi', dept: 'S&H'},
+  {id: 'sh2', name: 'Dr.S.Swetha', dept: 'S&H'},
+  {id: 'sh3', name: 'Mrs.V.Priyanka', dept: 'S&H'}
+];
+
+const STORAGE_KEY = 'kec_staff_locations_v1';
+const departmentEl = document.getElementById('tracker-department');
+const staffEl = document.getElementById('tracker-staff');
+const locationEl = document.getElementById('tracker-location');
+const notesEl = document.getElementById('tracker-notes');
+const checkinBtn = document.getElementById('tracker-checkinBtn');
+const dashboardBody = document.querySelector('#tracker-dashboardTable tbody');
+const lastUpdatedPill = document.getElementById('tracker-lastUpdated');
+const searchEl = document.getElementById('tracker-search');
+const exportBtn = document.getElementById('tracker-exportBtn');
+const clearBtn = document.getElementById('tracker-clearBtn');
+const miniStats = document.getElementById('tracker-miniStats');
+function loadRecords(){ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; }
+function saveRecords(obj){ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); lastUpdatedPill.textContent = 'Last saved: ' + new Date().toLocaleString(); }
+function populateStaff(){ const dept = departmentEl.value; staffEl.innerHTML = ''; STAFF.filter(s=>s.dept===dept).forEach(s=>{ const opt = document.createElement('option'); opt.value=s.id; opt.textContent=s.name; staffEl.appendChild(opt); }); }
+function renderDashboard(){
+  const records = loadRecords();
+  const dept = departmentEl.value;
+  const search = (searchEl.value || '').toLowerCase();
+  dashboardBody.innerHTML = '';
+  let counts = {total:0, inClass:0, inLab:0, office:0};
+  Object.values(records).forEach(rec=>{
+    if(rec.dept!==dept) return;
+    if(search && !(rec.name.toLowerCase().includes(search) || rec.location.toLowerCase().includes(search))) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${rec.name}</td><td>${rec.dept}</td><td>${rec.location}</td><td>${rec.notes||''}</td><td>${new Date(rec.timestamp).toLocaleString()}</td>`;
+    dashboardBody.appendChild(tr);
+    counts.total++;
+    const loc = rec.location.toLowerCase();
+    if(loc.includes('class')) counts.inClass++;
+    if(loc.includes('lab')) counts.inLab++;
+    if(loc.includes('office')) counts.office++;
+  });
+  renderMiniStats(counts);
+}
+function renderMiniStats(counts){
+  miniStats.innerHTML = `<div class="stat"><div>Total</div><div style="font-weight:700">${counts.total}</div></div>
+  <div class="stat"><div>In Class</div><div style="font-weight:700">${counts.inClass}</div></div>
+  <div class="stat"><div>In Lab</div><div style="font-weight:700">${counts.inLab}</div></div>
+  <div class="stat"><div>Office</div><div style="font-weight:700">${counts.office}</div></div>`;
+}
+checkinBtn.addEventListener('click', ()=>{
+  const sid = staffEl.value;
+  const staff = STAFF.find(s=>s.id===sid);
+  if(!staff){ alert('Select a staff member'); return; }
+  const recs = loadRecords();
+  recs[sid] = {id:sid,name:staff.name,dept:staff.dept,location:locationEl.value,notes:notesEl.value.trim(),timestamp:new Date().toISOString()};
+  saveRecords(recs);
+  renderDashboard();
+  notesEl.value='';
+  checkinBtn.textContent='Saved ✓';
+  setTimeout(()=>checkinBtn.textContent='Check In / Update Status',900);
+});
+
+exportBtn.addEventListener('click', ()=>{
+  const records = Object.values(loadRecords()).filter(r=>r.dept===departmentEl.value);
+  if(!records.length){ alert('No records to export for selected department.'); return; }
+  const headers=['Name','Department','Location','Notes','Last Updated'];
+  const rows=[headers.join(',')].concat(records.map(r=>['"'+r.name+'"','"'+r.dept+'"','"'+r.location+'"','"'+(r.notes||'')+'"','"'+new Date(r.timestamp).toLocaleString()+'"'].join(',')));
+  const csv = rows.join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=`${departmentEl.value.replace(/\s+/g,'_')}_staff_locations.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+clearBtn.addEventListener('click', ()=>{
+  if(!confirm('This will delete all stored check-in records from this browser. Continue?')) return;
+  localStorage.removeItem(STORAGE_KEY); lastUpdatedPill.textContent='Last saved: —'; renderDashboard();
+});
+departmentEl.addEventListener('change', ()=>{ populateStaff(); renderDashboard(); });
+searchEl.addEventListener('input', renderDashboard);
+
+(function init(){ populateStaff();
+  if(!localStorage.getItem(STORAGE_KEY)){
+    const seed={};
+    seed['ct5']={id:'ct5',name:'Dr.M.Sakthiradha',dept:'CT UG',location:'In Office',notes:'Available',timestamp:new Date().toISOString()};
+    seed['sh1']={id:'sh1',name:'Dr.S.Yamunadevi',dept:'S&H',location:'In Class',notes:'Teaching Physics 101',timestamp:new Date().toISOString()};
+    saveRecords(seed);
+  } else lastUpdatedPill.textContent='Last saved: '+new Date().toLocaleString();
+  renderDashboard();
+})();
+</script>
+  <script src="main.js"></script>
+</body>
+</html>

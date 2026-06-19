@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - CTUG Department Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+ {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  background: white; 
+  color: #333;
+  overflow-x: hidden;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+nav {
+  display: flex;
+  gap: 20px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.3s;
+}
+nav a:hover,
+nav a.active {
+  color: #00e0ff;
+  font-weight: 600;
+  transform: scale(1.1);
+}
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  height: 400px;
+  margin-bottom: 40px;
+  border-radius: 15px;
+}
+.hero-banner img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  background: rgba(0,0,0,0.3);
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+.overlay h1 {
+  font-size: 2.8em;
+  font-weight: 700;
+}
+.overlay p {
+  font-size: 1.3em;
+}
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px;
+  align-items: center;
+}
+.info-card {
+  background: white;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.info-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(0,128,255,0.5), 0 0 15px rgba(0,224,255,0.4);
+}
+.info-card img {
+  width: 100%;
+  max-width: 350px;
+  object-fit: cover;
+  flex: 1 1 350px;
+  transition: transform 0.4s ease;
+}
+.info-card:hover img {
+  transform: scale(1.05);
+}
+.card-content {
+  flex: 2 1 500px;
+  padding: 20px;
+}
+
+.card-content h2 {
+  color: #007bff;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.info-card:hover h2 {
+  color: #00e0ff;
+}
+
+.card-content p, .card-content ul {
+  color: #555;
+  line-height: 1.6;
+}
+
+.card-content ul li {
+  margin-bottom: 10px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 768px) {
+  .info-card {
+    flex-direction: column;
+  }
+
+  .info-card img, .card-content {
+    flex: 1 1 100%;
+  }
+
+  .overlay h1 {
+    font-size: 2em;
+  }
+
+  .overlay p {
+    font-size: 1em;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin: 10px 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="material-icons">computer</span>
+    CTUG DEPARTMENT HUB
+  </div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="facilities.html">Facilities</a>
+    <a href="faculty.html">Faculty</a>
+    <a href="alumini.html">Alumni</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="event.html">Event</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero-banner">
+  <img src="campus.jpg" alt="Campus">
+  <div class="overlay">
+    <script src="main.js"></script>
+  </body>
+  </html>
+    <h1>About CTUG Department</h1>
+    <p>B.Sc. Computer Systems & Design Program</p>
+  </div>
+</section>
+
+<div class="info-section">
+
+  <!-- Parent Department -->
+  <div class="info-card">
+    <img src="image11.jfif" alt="Parent Department">
+    <div class="card-content">
+      <h2>Parent Department</h2>
+      <p>The CTUG Department operates under the <strong>Department of Computer Science and Engineering (CSE)</strong> at Kongu Engineering College, Erode.</p>
+      <ul>
+        <li>Offers undergraduate and postgraduate programs in Computer Science.</li>
+        <li>Strong focus on research in AI, Machine Learning, and Data Analytics.</li>
+        <li>Recognized for academic excellence and industry collaborations.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="info-card">
+    <img src="vision.jfif" alt="Vision">
+    <div class="card-content">
+      <h2>Vision</h2>
+      <p>To be a center of excellence in the domain of Computer Science, meeting the evolving needs of the nation and beyond.</p>
+    </div>
+  </div>
+  <div class="info-card">
+    <img src="mission.jfif" alt="Mission">
+    <div class="card-content">
+      <h2>Mission</h2>
+      <ul>
+        <li>Develop inventive, proficient, ethical, and quality-conscious software professionals.</li>
+        <li>Produce stakeholders who can contribute to technological advancements and societal development.</li>
+        <li>Foster an environment that encourages innovation and lifelong learning.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="info-card"    
+<img src="history.jfif" alt="History">
+ <div class="card-content">
+   <h2>History</h2>
+      <p>The CTUG Department was established to meet the growing demand for skilled professionals in computer technology. Over the years, it has evolved to provide a curriculum that integrates theoretical knowledge with practical skills, emphasizing hands-on training, industry exposure, and research.</p>
+    </div>
+  </div>
+  <div class="info-card">
+    <img src="info.jpg" alt="Further Information">
+    <div class="card-content">
+      <h2>Further Information</h2>
+      <p>For more details, visit: <a href="https://kongu.ac.in/departments/ctug.php" target="_blank">B.Sc. Computer Systems and Design - KEC</a></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 CTUG Department Hub 
+</footer>
+
+</body>
+</html>

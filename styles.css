@@ -1,0 +1,488 @@
+/* Reset & Fonts */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Body with attractive multi-color fading background */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff416c, #ff4b2b, #1f4037, #99f2c8, #f7971e, #ffd200); /* mixed colors */
+  background-size: 400% 400%;
+  animation: bgGradient 20s ease infinite;
+}
+
+/* Animate background like button gradient */
+@keyframes bgGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism login box */
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(25px);
+  padding: 50px 30px;
+  border-radius: 30px;
+  box-shadow: 0 0 50px rgba(255,255,255,0.3), 0 0 100px rgba(0,0,0,0.5);
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Heading */
+.login-box h2 {
+  color: #fff;
+  font-size: 36px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #ffeb3b, 0 0 30px #ffeb3b, 0 0 45px #ffeb3b;
+}
+
+.login-box p {
+  color: #e0e0e0;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+/* Input Groups */
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-bottom: 2px solid #fff;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 8px;
+  outline: none;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2) inset;
+  transition: 0.4s;
+}
+
+.input-group input:focus {
+  border-bottom: 2px solid #ffeb3b;
+  box-shadow: 0 0 25px #ffeb3b inset, 0 0 15px #fff inset;
+}
+
+/* Floating Labels */
+.input-group label {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  color: #ddd;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -14px;
+  left: 0;
+  color: #ffeb3b;
+  font-size: 12px;
+  text-shadow: 0 0 8px #ffeb3b;
+}
+
+/* Animated Gradient Button */
+.btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(-45deg, #ff416c, #ff4b2b, #1f4037, #99f2c8);
+  background-size: 400% 400%;
+  animation: btnGradient 6s ease infinite;
+  box-shadow: 0 0 25px #ff416c, 0 0 50px #ff4b2b, 0 0 80px #ffeb3b;
+  transition: 0.5s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px #ff416c, 0 0 100px #ff4b2b, 0 0 150px #ffeb3b;
+}
+
+/* Animate button gradient */
+@keyframes btnGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-40px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media(max-width: 500px) {
+  .login-box {
+    padding: 40px 20px;
+    border-radius: 20px;
+  }
+  .login-box h2 {
+    font-size: 28px;
+  }
+  .btn {
+    font-size: 16px;
+  }
+}
+/* GENERAL STYLING */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f0f4ff, #e0f0ff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* NAVIGATION BAR */
+nav {
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: inline-block;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #1e90ff;
+    color: white;
+    border-radius: 5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    line-height: 1.7;
+    transition: 0.5s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* HEADINGS */
+h2 {
+    color: #1e90ff;
+    margin-top: 25px;
+    border-bottom: 2px solid #1e90ff;
+    padding-bottom: 5px;
+}
+
+/* LINKS */
+a.link {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a.link:hover {
+    text-decoration: underline;
+    color: #d62e2e;
+}
+
+/* LIST ITEMS */
+ul li {
+    margin: 10px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+ul li::before {
+    content: "✔";
+    color: #1e90ff;
+    position: absolute;
+    left: -20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 15px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin: 20px 15px;
+    }
+    nav a {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+/* GENERAL STYLING */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f0f4ff, #e0f0ff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* NAVIGATION BAR */
+nav {
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: inline-block;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #1e90ff;
+    color: white;
+    border-radius: 5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    line-height: 1.7;
+    transition: 0.5s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* HEADINGS */
+h2 {
+    color: #1e90ff;
+    margin-top: 25px;
+    border-bottom: 2px solid #1e90ff;
+    padding-bottom: 5px;
+}
+
+/* LINKS */
+a.link {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a.link:hover {
+    text-decoration: underline;
+    color: #d62e2e;
+}
+
+/* LIST ITEMS */
+ul li {
+    margin: 10px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+ul li::before {
+    content: "✔";
+    color: #1e90ff;
+    position: absolute;
+    left: -20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 15px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin: 20px 15px;
+    }
+    nav a {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+/* GENERAL STYLING */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f0f4ff, #e0f0ff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* NAVIGATION BAR */
+nav {
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: inline-block;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #1e90ff;
+    color: white;
+    border-radius: 5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    line-height: 1.7;
+    transition: 0.5s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* HEADINGS */
+h2 {
+    color: #1e90ff;
+    margin-top: 25px;
+    border-bottom: 2px solid #1e90ff;
+    padding-bottom: 5px;
+}
+
+/* LINKS */
+a.link {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a.link:hover {
+    text-decoration: underline;
+    color: #d62e2e;
+}
+
+/* LIST ITEMS */
+ul li {
+    margin: 10px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+ul li::before {
+    content: "✔";
+    color: #1e90ff;
+    position: absolute;
+    left: -20px;
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Gradient background like Home page */
+    background: linear-gradient(to right, #f0f4ff, #e0f0ff);
+    /* Optional subtle pattern overlay */
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    background-repeat: repeat;
+    background-attachment: fixed;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+

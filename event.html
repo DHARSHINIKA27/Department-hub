@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTUG Department Hub - Events</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #4A6CF7;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            color: #4A6CF7;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .event-card h3 {
+            color: #4A6CF7;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .event-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Department Events</h1>
+        <p>Explore upcoming workshops, symposiums, technical events and department activities.</p>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        
+        <div class="events-grid">
+            <div class="event-card">
+                <h3>Technical Symposium</h3>
+                <p>Showcase innovative projects, technical ideas and research work among students.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Hackathon 2026</h3>
+                <p>A coding competition where students solve real-world challenges through technology.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Web Development Workshop</h3>
+                <p>Hands-on training on HTML, CSS, JavaScript and modern web technologies.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Industry Expert Talk</h3>
+                <p>Interaction with industry professionals and successful alumni members.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Project Expo</h3>
+                <p>Display and demonstrate innovative student projects developed during the academic year.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Placement Training Program</h3>
+                <p>Improve aptitude, communication skills and interview preparation techniques.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

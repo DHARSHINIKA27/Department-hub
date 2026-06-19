@@ -1,0 +1,116 @@
+/* GENERAL STYLING */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f0f4ff, #e0f0ff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* NAVIGATION BAR */
+nav {
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: inline-block;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #1e90ff;
+    color: white;
+    border-radius: 5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    line-height: 1.7;
+    transition: 0.5s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* HEADINGS */
+h2 {
+    color: #1e90ff;
+    margin-top: 25px;
+    border-bottom: 2px solid #1e90ff;
+    padding-bottom: 5px;
+}
+
+/* LINKS */
+a.link {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a.link:hover {
+    text-decoration: underline;
+    color: #d62e2e;
+}
+
+/* LIST ITEMS */
+ul li {
+    margin: 10px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+ul li::before {
+    content: "✔";
+    color: #1e90ff;
+    position: absolute;
+    left: -20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(to right, #0056b3, #1e90ff);
+    color: white;
+    padding: 15px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin: 20px 15px;
+    }
+    nav a {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}

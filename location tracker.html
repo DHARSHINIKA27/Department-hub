@@ -1,0 +1,300 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kongu Engineering College — Staff Location Tracker (Prototype)</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa7bf; --accent:#4f46e5;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{margin:0;background:linear-gradient(180deg,#07102a 0%, #071022 100%);color:#e6eef9;min-height:100vh;padding:28px;}
+    .container{max-width:1100px;margin:0 auto;}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+    h1{font-size:20px;margin:0;}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px;}
+    .card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:14px;}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px;}
+    select,input,button{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit;}
+    .btn{background:var(--accent);border:none;color:white;cursor:pointer;padding:10px;border-radius:8px;}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);cursor:pointer;}
+    .row{display:flex;gap:10px;}
+    .row > * {flex:1;}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;}
+    th,td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left;}
+    th{color:var(--muted);font-size:12px;}
+    .small{font-size:12px;color:var(--muted);}
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px;}
+    .controls{display:flex;gap:8px;align-items:center;}
+    .stats{display:flex;gap:8px;margin-top:8px;}
+    .stat{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;min-width:120px;text-align:center;}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;}
+    @media (max-width:880px){ .grid{grid-template-columns:1fr; } .card{padding:12px;} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Kongu Engineering College — Staff Location Tracker</h1>
+        <p class="lead">Prototype for CT (UG) &amp; S&amp;H departments — manual check-in version.</p>
+      </div>
+      <div class="small">Prototype • Client-side only</div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: Interaction -->
+      <div>
+        <div class="card" id="checkin-card">
+          <label for="department">Department</label>
+          <select id="department">
+            <option value="CT UG">CT (UG)</option>
+            <option value="S&H">S&amp;H</option>
+          </select>
+
+          <label style="margin-top:10px;" for="staff">Staff Member</label>
+          <select id="staff"></select>
+
+          <label style="margin-top:10px;" for="location">Location / Status</label>
+          <select id="location">
+            <option>In Office</option>
+            <option>In Class</option>
+            <option>In Lab</option>
+            <option>In Meeting</option>
+            <option>On Leave</option>
+            <option>Unavailable</option>
+          </select>
+
+          <label style="margin-top:10px;" for="notes">Notes (optional)</label>
+          <input id="notes" placeholder="e.g., Doing consultation, will return at 3:30 PM" />
+
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn" id="checkinBtn">Check In / Update Status</button>
+            <button class="btn secondary" id="clearBtn" title="Clear all records">Clear All</button>
+          </div>
+
+          <div class="stats" id="miniStats" style="margin-top:12px;">
+            <!-- small stats will be inserted -->
+          </div>
+        </div>
+
+        <div class="card" id="search-card">
+          <div style="display:flex;gap:8px;">
+            <input id="search" placeholder="Search staff name or location..." />
+            <button class="btn secondary" id="exportBtn">Export CSV</button>
+          </div>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px;">
+            Use department selector above to switch department view.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Dashboard -->
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="small">Dashboard</div>
+              <div style="font-weight:600;font-size:16px;">Current Staff Locations</div>
+            </div>
+            <div class="pill" id="lastUpdated">Last saved: —</div>
+          </div>
+
+          <table id="dashboardTable" aria-live="polite">
+            <thead>
+              <tr><th>Name</th><th>Department</th><th>Location</th><th>Notes</th><th>Last Updated</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card small" style="margin-top:12px;">
+          <strong>How to use:</strong>
+          <ul style="margin:8px 0 0 16px;color:var(--muted);">
+            <li>Choose department and staff, set location, then click <em>Check In</em>.</li>
+            <li>Students/HoD can view the dashboard to find staff quickly.</li>
+            <li>This prototype stores records in your browser (localStorage). For production, connect to server + auth.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Prototype created for CT (UG) &amp; S&amp;H — Kongu Engineering College. Modify staff list &amp; fields as needed.
+    </footer>
+  </div>
+
+  <script>
+    // Sample staff list (modify easily)
+    const STAFF = [
+      {id: 'ct1', name: 'Dr.Kalaiselvi', dept: 'CT UG'},
+      {id: 'ct2', name: 'Dr.N.T.Renukadevi', dept: 'CT UG'},
+      {id: 'ct3', name: 'Mrs.R.Kalpana', dept: 'CT UG'},
+      {id: 'ct4', name: 'Mrs.S.Sindhuja', dept: 'CT UG'},
+      {id: 'ct5', name: 'Dr.M.Sakthiradha', dept: 'CT UG'},
+      {id: 'ct6', name: 'Mrs.S.Keerthana', dept: 'CT UG'},
+      {id: 'sh1', name: 'Dr.S.Yamunadevi', dept: 'S&H'},
+      {id: 'sh2', name: 'Dr.S.Swetha', dept: 'S&H'},
+      {id: 'sh3', name: 'Mrs.V.Priyanka', dept: 'S&H'}
+    ];
+
+    // Keys
+    const STORAGE_KEY = 'kec_staff_locations_v1';
+
+    // DOM refs
+    const departmentEl = document.getElementById('department');
+    const staffEl = document.getElementById('staff');
+    const locationEl = document.getElementById('location');
+    const notesEl = document.getElementById('notes');
+    const checkinBtn = document.getElementById('checkinBtn');
+    const dashboardBody = document.querySelector('#dashboardTable tbody');
+    const lastUpdatedPill = document.getElementById('lastUpdated');
+    const searchEl = document.getElementById('search');
+    const exportBtn = document.getElementById('exportBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const miniStats = document.getElementById('miniStats');
+
+    // Load or init storage
+    function loadRecords(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }
+    function saveRecords(obj){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      lastUpdatedPill.textContent = 'Last saved: ' + new Date().toLocaleString();
+    }
+
+    // Populate staff dropdown based on department
+    function populateStaff(){
+      const dept = departmentEl.value;
+      staffEl.innerHTML = '';
+      const filtered = STAFF.filter(s=>s.dept === dept);
+      filtered.forEach(s=>{
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.name;
+        staffEl.appendChild(opt);
+      });
+    }
+
+    // Update dashboard table
+    function renderDashboard(){
+      const records = loadRecords();
+      const dept = departmentEl.value;
+      const search = (searchEl.value || '').toLowerCase();
+      dashboardBody.innerHTML = '';
+      let counts = {total:0, inClass:0, inLab:0, office:0};
+      Object.values(records).forEach(rec=>{
+        if(rec.dept !== dept) return;
+        if(search && !(rec.name.toLowerCase().includes(search) || rec.location.toLowerCase().includes(search))) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${rec.name}</td>
+          <td>${rec.dept}</td>
+          <td>${rec.location}</td>
+          <td>${rec.notes || ''}</td>
+          <td class="small">${new Date(rec.timestamp).toLocaleString()}</td>
+        `;
+        dashboardBody.appendChild(tr);
+        counts.total++;
+        const loc = rec.location.toLowerCase();
+        if(loc.includes('class')) counts.inClass++;
+        if(loc.includes('lab')) counts.inLab++;
+        if(loc.includes('office')) counts.office++;
+      });
+      renderMiniStats(counts);
+    }
+
+    function renderMiniStats(counts){
+      miniStats.innerHTML = `
+        <div class="stat"><div class="small">Total</div><div style="font-weight:700">${counts.total}</div></div>
+        <div class="stat"><div class="small">In Class</div><div style="font-weight:700">${counts.inClass}</div></div>
+        <div class="stat"><div class="small">In Lab</div><div style="font-weight:700">${counts.inLab}</div></div>
+        <div class="stat"><div class="small">Office</div><div style="font-weight:700">${counts.office}</div></div>
+      `;
+    }
+
+    // Check-in action
+    checkinBtn.addEventListener('click', ()=>{
+      const sid = staffEl.value;
+      const staff = STAFF.find(s=>s.id===sid);
+      if(!staff){ alert('Select a staff member'); return; }
+      const recs = loadRecords();
+      recs[sid] = {
+        id: sid,
+        name: staff.name,
+        dept: staff.dept,
+        location: locationEl.value,
+        notes: notesEl.value.trim(),
+        timestamp: new Date().toISOString()
+      };
+      saveRecords(recs);
+      renderDashboard();
+      notesEl.value = '';
+      // visual feedback
+      checkinBtn.textContent = 'Saved ✓';
+      setTimeout(()=> checkinBtn.textContent = 'Check In / Update Status', 900);
+    });
+
+    // Export CSV
+    exportBtn.addEventListener('click', ()=>{
+      const records = Object.values(loadRecords()).filter(r=> r.dept === departmentEl.value);
+      if(!records.length){ alert('No records to export for selected department.'); return; }
+      const headers = ['Name','Department','Location','Notes','Last Updated'];
+      const rows = [headers.join(',')].concat(records.map(r=> {
+        return [
+          csvSafe(r.name),
+          csvSafe(r.dept),
+          csvSafe(r.location),
+          csvSafe(r.notes || ''),
+          csvSafe(new Date(r.timestamp).toLocaleString())
+        ].join(',');
+      }));
+      const csv = rows.join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${departmentEl.value.replace(/\s+/g,'_')}_staff_locations.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    function csvSafe(text){ return '"' + (String(text || '').replace(/"/g,'""')) + '"'; }
+
+    // Clear All (danger)
+    clearBtn.addEventListener('click', ()=>{
+      if(!confirm('This will delete all stored check-in records from this browser. Continue?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      lastUpdatedPill.textContent = 'Last saved: —';
+      renderDashboard();
+    });
+
+    // Searching & department changes
+    departmentEl.addEventListener('change', ()=>{
+      populateStaff();
+      renderDashboard();
+    });
+    searchEl.addEventListener('input', renderDashboard);
+
+    // Initialize
+    (function init(){
+      populateStaff();
+      // If no records, seed with a couple of mock checkins
+      if(!localStorage.getItem(STORAGE_KEY)){
+        const seed = {};
+        seed['ct5'] = {id:'ct5', name:'Dr.T.Sakthiradha', dept:'CT UG', location:'In Office', notes:'Available', timestamp:new Date().toISOString()};
+        seed['sh1'] = {id:'sh1', name:'Dr.S.Yamunadevi', dept:'S&H', location:'In Class', notes:'Teaching Physics 101', timestamp:new Date().toISOString()};
+        saveRecords(seed);
+      } else {
+        lastUpdatedPill.textContent = 'Last saved: ' + new Date().toLocaleString();
+      }
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
